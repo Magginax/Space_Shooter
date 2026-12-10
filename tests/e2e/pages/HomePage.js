@@ -1,11 +1,11 @@
 import { expect } from '@playwright/test';
 
-/** Page object for index.html: the site header and the about section. */
+/** Page object for index.html: the top navigation and the about panel. */
 export class HomePage {
   constructor(page) {
     this.page = page;
     this.heading = page.getByRole('heading', { level: 1 });
-    this.gameLink = page.getByRole('link', { name: 'Game' });
+    this.gameLink = page.getByRole('link', { name: 'GAME' });
   }
 
   // --- Actions ------------------------------------------------------------------
@@ -14,7 +14,7 @@ export class HomePage {
     await this.page.goto('/');
   }
 
-  /** Clicks a link in the header navigation ("About", "Game", "Leaderboard", "Login"). */
+  /** Clicks a link in the top navigation ("ABOUT_US", "GAME", "LEADERBOARD", "LOGIN"). */
   async clickNav(name) {
     await this.page.getByRole('link', { name }).click();
   }
@@ -23,7 +23,7 @@ export class HomePage {
 
   async expectLoaded() {
     await expect(this.page).toHaveTitle('Space_Shooter');
-    await expect(this.heading).toHaveText('Space_Shooter');
+    await expect(this.heading).toHaveText('SPACE_SHOOTER');
   }
 
   async expectGameLink() {

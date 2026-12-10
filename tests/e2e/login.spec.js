@@ -3,15 +3,17 @@ import { test, PASSWORD } from './fixtures.js';
 test.describe('Login page', () => {
   test('home page nav opens it and BACK returns', async ({ homePage, loginPage }) => {
     await homePage.open();
-    await homePage.clickNav('Login');
+    await homePage.clickNav('LOGIN');
     await loginPage.expectLoaded();
     await loginPage.goBack();
     await homePage.expectLoaded();
   });
 
-  test('shows the form and an animated LCD with 3 hearts', async ({ loginPage }) => {
+  test('opens on Guest, > shows the form, and the LCD is animated with 3 hearts', async ({ loginPage }) => {
     await loginPage.open();
     await loginPage.expectState('idle');
+    await loginPage.expectGuestMode();
+    await loginPage.switchToLogin();
     await loginPage.expectLoginForm();
     await loginPage.expectScene('animated');
     await loginPage.expectLives(3);
@@ -28,6 +30,7 @@ test.describe('Login page', () => {
 
   test('invalid input is reported without asking the server', async ({ supabase, loginPage }) => {
     await loginPage.open();
+    await loginPage.switchToLogin();
 
     await loginPage.logIn('a!', PASSWORD);
     await loginPage.expectState('error');
@@ -41,6 +44,7 @@ test.describe('Login page', () => {
   test('logs in with the username e-mail and shows the pilot and rank', async ({ supabase, loginPage }) => {
     supabase.withRole('admin');
     await loginPage.open();
+    await loginPage.switchToLogin();
 
     await loginPage.logIn('Ace_Pilot');
 
@@ -51,6 +55,7 @@ test.describe('Login page', () => {
 
   test('wrong password costs a heart; three wrong ones are GAME OVER', async ({ loginPage }) => {
     await loginPage.open();
+    await loginPage.switchToLogin();
 
     await loginPage.logIn('ace_pilot', 'wrong-pass');
     await loginPage.expectStatus('Wrong username or password');
@@ -86,6 +91,7 @@ test.describe('Login page', () => {
 
   test('stays logged in after a reload, LOGOUT shows the form again', async ({ loginPage }) => {
     await loginPage.open();
+    await loginPage.switchToLogin();
     await loginPage.logIn();
     await loginPage.expectState('signed-in');
 
@@ -96,11 +102,12 @@ test.describe('Login page', () => {
     await loginPage.expectState('idle');
     await loginPage.expectLoginForm();
     await loginPage.reload();
-    await loginPage.expectLoginForm();
+    await loginPage.expectGuestMode();
   });
 
   test('no page errors while the scene runs and keys fire', async ({ loginPage }) => {
     await loginPage.open();
+    await loginPage.switchToLogin();
     await loginPage.typeUsernameSlowly('ace_pilot');
     await loginPage.resizeWindow(1024, 700);
     await loginPage.letSceneRun();
@@ -109,6 +116,7 @@ test.describe('Login page', () => {
 
   test('the password never ends up in the address bar', async ({ loginPage }) => {
     await loginPage.open();
+    await loginPage.switchToLogin();
     await loginPage.logIn('ace_pilot', 'wrong-pass');
     await loginPage.expectState('error');
     loginPage.expectPasswordNotInAddress('wrong-pass');
@@ -118,6 +126,7 @@ test.describe('Login page', () => {
 test.describe('Login page: back to the game', () => {
   test('after login it returns to the page in ?next=', async ({ gamePage, loginPage }) => {
     await loginPage.open({ next: '/views/game.html' });
+    await loginPage.switchToLogin();
     await loginPage.logIn();
     await loginPage.expectStatus('RETURNING TO GAME...');
     await gamePage.expectOnGame();
@@ -125,6 +134,7 @@ test.describe('Login page: back to the game', () => {
 
   test('?next= pointing to another site is ignored', async ({ loginPage }) => {
     await loginPage.open({ next: 'https://evil.example/' });
+    await loginPage.switchToLogin();
     await loginPage.logIn();
     await loginPage.expectState('signed-in');
     await loginPage.waitLongerThanReturnDelay();

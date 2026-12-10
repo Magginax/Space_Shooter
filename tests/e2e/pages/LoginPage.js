@@ -17,7 +17,7 @@ export class LoginPage {
     this.banner = page.getByTestId('banner');
     this.backLink = page.getByRole('link', { name: '< BACK' });
 
-    // The mode carousel: < Guest | Login | New pilot >, it opens on Login.
+    // The mode carousel: < Guest | Login | New pilot >, it opens on Guest.
     this.prevModeButton = page.getByRole('button', { name: 'Previous mode' });
     this.nextModeButton = page.getByRole('button', { name: 'Next mode' });
     this.modeTitle = page.getByTestId('mode-title');
@@ -64,7 +64,14 @@ export class LoginPage {
     await this.submitButton.click();
   }
 
+  /** From the opening Guest mode, one step right. */
+  async switchToLogin() {
+    await this.nextModeButton.click();
+  }
+
+  /** From the opening Guest mode, two steps right. */
   async switchToRegister() {
+    await this.nextModeButton.click();
     await this.nextModeButton.click();
   }
 
@@ -74,7 +81,6 @@ export class LoginPage {
   }
 
   async playAsGuest() {
-    await this.prevModeButton.click();
     await this.guestButton.click();
   }
 
@@ -151,6 +157,13 @@ export class LoginPage {
   /** "animated", or "static" with reduced motion. */
   async expectScene(state) {
     await expect(this.lcd).toHaveAttribute('data-state', state);
+  }
+
+  async expectGuestMode() {
+    await expect(this.modeTitle).toHaveText('Guest');
+    await expect(this.guestButton).toBeVisible();
+    await expect(this.form).toBeHidden();
+    await expect(this.playerCard).toBeHidden();
   }
 
   async expectLoginForm() {

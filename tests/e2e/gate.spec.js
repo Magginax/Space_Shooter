@@ -10,6 +10,7 @@ test.describe('Game needs a login', () => {
     await gamePage.open();
     await loginPage.expectReturnAddressToGame();
 
+    await loginPage.switchToLogin();
     await loginPage.logIn();
     await gamePage.expectOnGame();
     await gamePage.expectPlayingAs('ace_pilot');
@@ -38,6 +39,7 @@ test.describe('Game needs a login', () => {
   test('logging in ends guest mode', async ({ supabase, loginPage }) => {
     await supabase.guestBeforeLoad();
     await loginPage.open();
+    await loginPage.switchToLogin();
     await loginPage.logIn();
     await loginPage.expectState('signed-in');
     await supabase.expectGuestModeOff();
