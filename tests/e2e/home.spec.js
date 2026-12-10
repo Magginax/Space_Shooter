@@ -12,4 +12,9 @@ test.describe('Home page', () => {
   test('the Game link points at the game page', async ({ homePage }) => {
     await homePage.expectGameLink();
   });
+
+  test('the About link opens the about page', async ({ homePage }) => {
+    await homePage.clickNav('ABOUT_US');
+    await homePage.expectAboutPage();
+  });
 });

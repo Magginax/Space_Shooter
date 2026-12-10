@@ -26,6 +26,12 @@ export class HomePage {
     await expect(this.heading).toHaveText('SPACE_SHOOTER');
   }
 
+  /** The about page is built and served, not the 404 page. */
+  async expectAboutPage() {
+    await expect(this.page).toHaveURL(/\/views\/about\.html$/);
+    await this.expectLoaded();
+  }
+
   async expectGameLink() {
     await expect(this.gameLink).toHaveAttribute('href', './views/game.html');
   }
