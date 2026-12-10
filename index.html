@@ -5,26 +5,83 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/about.css" />
   <title>Space_Shooter</title>
 </head>
 
-<body>
-  <header class="site-header">
-    <h1>Space_Shooter</h1>
-    <nav>
-      <a href="./views/error.html">About</a>
-      <a href="./views/game.html">Game</a>
-      <a href="./views/leaderboard.html">Leaderboard</a>
-      <a href="./views/login.html">Login</a>
+<body class="handheld">
+  <div class="desk">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="back-link nav-link" href="./views/about.html">ABOUT_US</a>
+      <a class="back-link nav-link" href="./views/game.html">GAME</a>
+      <a class="back-link nav-link" href="./views/leaderboard.html">LEADERBOARD</a>
+      <a class="back-link nav-link" href="./views/login.html">LOGIN</a>
     </nav>
-  </header>
 
-  <main>
-    <section id="about">
-      <h2>About</h2>
-      <p>A static site template with a small canvas game engine.</p>
-    </section>
-  </main>
+    <main class="device">
+      <!-- Top console header: power LED, brand, and model -->
+      <header class="device-top">
+        <span class="led" aria-hidden="true"></span>
+        <span class="brand">SPACE<b>_</b>SHOOTER</span>
+        <span class="model">DOT-MATRIX LCD</span>
+      </header>
+
+      <!-- Mobile fallback matching @media (max-width: 600px) -->
+      <div class="mobile-infobox" role="alert">
+        <p class="warning-title">SCREEN TOO NARROW</p>
+        <p>ROTATE DEVICE OR USE A DESKTOP BROWSER TO VIEW THE LCD DISPLAY.</p>
+      </div>
+
+      <!-- Dark screen bezel -->
+      <div class="bezel">
+        <div class="screen">
+          <!-- Optional background canvas container for LcdScene.js -->
+          <div class="lcd" aria-hidden="true"></div>
+
+          <!-- LCD dialog frame adapted for the About content -->
+          <section id="about" class="panel error-panel about-panel">
+            <h1 class="about-title">SPACE_SHOOTER</h1>
+
+            <p class="about-text">
+              <strong>SPACE_SHOOTER</strong> is a horizontal dot-matrix arcade shooter rendered in a
+              classic green LCD aesthetic. Pilot your starfighter from the left against incoming enemy
+              formations across a pixel starfield while protecting your hull integrity and chasing high scores.
+            </p>
+
+            <h2 class="panel-title about-subtitle">
+              HUD &amp; GAMEPLAY OVERVIEW
+            </h2>
+
+            <ul class="about-list">
+              <li><strong>Hull Integrity (Top Left):</strong> Three pixel heart indicators track remaining lives.</li>
+              <li><strong>Score &amp; Telemetry (Top Right):</strong> Five-digit score readout paired with a compact
+                status icon.</li>
+              <li><strong>Combat &amp; Starfield:</strong> Side-scrolling space action with enemy craft and drifting
+                star pixels.</li>
+              <li><strong>Bottom Status Bar:</strong> Separated by a dashed line, featuring pixel mode/action icons and
+                a segmented gauge bar.</li>
+            </ul>
+          </section>
+
+          <!-- Screen glass reflection overlay -->
+          <div class="glare" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Handheld hardware controls below the screen -->
+      <div class="controls" aria-hidden="true">
+        <div class="dpad"><span></span></div>
+        <div class="speaker"></div>
+        <div class="ab">
+          <button type="button" tabindex="-1">B</button>
+          <button type="button" tabindex="-1">A</button>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <script type="module" src="/src/main.js"></script>
 </body>

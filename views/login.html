@@ -24,6 +24,13 @@
         <span class="model">LCD-01 · DOT MATRIX</span>
       </div>
 
+      <!-- Mobile Viewport Fallback Warning -->
+      <div class="mobile-infobox" role="alert" data-testid="mobile-infobox">
+        <h2 class="warning-title">SYSTEM ERROR: SMALL SCREEN</h2>
+        <p>SPACE_SHOOTER CANNOT BE DISPLAYED ON MOBILE DEVICES.</p>
+        <p>PLEASE SWITCH TO A DESKTOP OR TABLET BROWSER.</p>
+      </div>
+
       <div class="bezel">
         <div class="screen" data-testid="screen">
           <div class="lcd">
@@ -37,11 +44,12 @@
             <div class="login-container" data-testid="modes">
               <div class="login-form_header">
                 <button type="button" class="mode" id="prevBtn" aria-label="Previous mode">&lt;</button>
-                <span class="state-title" id="stateTitle" data-testid="mode-title">Login</span>
+                <span class="state-title" id="stateTitle" data-testid="mode-title">Guest</span>
                 <button type="button" class="mode" id="nextBtn" aria-label="Next mode">&gt;</button>
               </div>
 
               <div class="login-form" data-testid="guest">
+                <p style="font-size: 8px">To save your score you need to login/register using arrows above</p>
                 <button type="button" class="start w100" data-testid="guest-button">PLAY</button>
               </div>
 

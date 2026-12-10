@@ -512,3 +512,44 @@ body.handheld {
   .error-panel[data-error-type='scoreRejected'],
   .screen.shake { animation: none; }
 }
+
+/* Hidden by default on desktop/tablet */
+.mobile-infobox {
+  display: none;
+}
+
+/* Triggered when viewport width matches standard mobile phones */
+@media (max-width: 600px) {
+  .bezel {
+    display: none !important;
+  }
+
+  .mobile-infobox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px 16px;
+    margin: 12px 0;
+    background-color: #181a1b;
+    border: 3px solid #3a3f42;
+    border-radius: 8px;
+    color: #9bbc0f;
+    /* Classic LCD green */
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .mobile-infobox .warning-title {
+    color: #ff4d4d;
+    font-size: 11px;
+    margin: 0;
+  }
+
+  .mobile-infobox p {
+    font-size: 9px;
+    margin: 0;
+  }
+}

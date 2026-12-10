@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles/about.css" />
+    <title>Space_Shooter</title>
+</head>
+
+<body class="handheld">
+    <div class="desk">
+        <nav class="top-nav" aria-label="Main navigation">
+            <a class="back-link" href="../">&lt; BACK</a>
+            <a class="back-link nav-link" href="./game.html">GAME</a>
+            <a class="back-link nav-link" href="./leaderboard.html">LEADERBOARD</a>
+            <a class="back-link nav-link" href="./login.html">LOGIN</a>
+        </nav>
+
+        <main class="device">
+            <!-- Top console header: power LED, brand, and model -->
+            <header class="device-top">
+                <span class="led" aria-hidden="true"></span>
+                <span class="brand">SPACE<b>_</b>SHOOTER</span>
+                <span class="model">DOT-MATRIX LCD</span>
+            </header>
+
+            <!-- Mobile fallback matching @media (max-width: 600px) -->
+            <div class="mobile-infobox" role="alert">
+                <p class="warning-title">SCREEN TOO NARROW</p>
+                <p>ROTATE DEVICE OR USE A DESKTOP BROWSER TO VIEW THE LCD DISPLAY.</p>
+            </div>
+
+            <!-- Dark screen bezel -->
+            <div class="bezel">
+                <div class="screen">
+                    <!-- Optional background canvas container for LcdScene.js -->
+                    <div class="lcd" aria-hidden="true"></div>
+
+                    <!-- LCD dialog frame adapted for the About content -->
+                    <section id="about" class="panel error-panel about-panel">
+                        <h1 class="about-title">SPACE_SHOOTER</h1>
+
+                        <p class="about-text">
+                            This project is part of a school project from ČZU (Czech University of Life and Sciences
+                            Prague).
+                        </p>
+
+                        <h2 class="panel-title about-subtitle">
+                            AUTHORS
+                        </h2>
+                        <ul class="about-list">
+                            <li><strong>Bc. Václav Bárta</strong></li>
+                            <li><strong>Bc. Karim Boufala</strong></li>
+                            <li><strong>Bc. Erik Seguin</strong></li>
+                            <li><strong>Bc. Filip Šantrůček</strong></li>
+                            <li><strong>Bc. Jakub Štolc</strong></li>
+                        </ul>
+
+                        <ul class="about-list">
+                            <li><strong>FE:</strong>
+                                <ul>
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JS</li>
+                                    <li>Vite</li>
+                                </ul>
+                            </li>
+                            <li><strong>BE:</strong>
+                                <ul>
+                                    <li>JS</li>
+                                    <li>nodejs</li>
+                                    <li>SupaBase</li>
+                                </ul>
+                            </li>
+                            <li><strong>Testing:</strong>
+                                <ul>
+                                    <li>Playwright</li>
+                                    <li>Jenkins</li>
+                                    <li>Discord webhook reporting</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Screen glass reflection overlay -->
+                    <div class="glare" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <!-- Handheld hardware controls below the screen -->
+            <div class="controls" aria-hidden="true">
+                <div class="dpad"><span></span></div>
+                <div class="speaker"></div>
+                <div class="ab">
+                    <button type="button" tabindex="-1">B</button>
+                    <button type="button" tabindex="-1">A</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
